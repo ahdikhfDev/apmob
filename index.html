@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajarr yee</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #141416;
+    --surface2: #1c1c1f;
+    --surface3: #242428;
+    --border: #2a2a2e;
+    --border2: #3a3a40;
+    --text: #f0eff0;
+    --text2: #a0a0a8;
+    --text3: #606068;
+    --accent: #7c6aff;
+    --accent2: #a593ff;
+    --green: #2dcc84;
+    --amber: #f5a623;
+    --coral: #ff6b6b;
+    --blue: #4a9eff;
+    --purple: #b46eff;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 3rem 2rem 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-left h1 {
+    font-family: var(--mono);
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .header-left h1 span { color: var(--accent); }
+  .header-left p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text3);
+  }
+  .members {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .member-chip {
+    font-size: 11px;
+    font-family: var(--mono);
+    padding: 4px 10px;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    color: var(--text2);
+    background: var(--surface2);
+    white-space: nowrap;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin-top: 2rem;
+  }
+  @media (max-width: 700px) {
+    .container { grid-template-columns: 1fr; padding: 0 1rem 4rem; }
+    header { padding: 2rem 1rem; }
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { position: sticky; top: 1.5rem; }
+  .sidebar-label {
+    font-size: 10px;
+    font-family: var(--mono);
+    color: var(--text3);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text2);
+    transition: all .15s;
+    margin-bottom: 2px;
+    border: 1px solid transparent;
+  }
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active {
+    background: var(--surface2);
+    color: var(--text);
+    border-color: var(--border2);
+  }
+  .nav-item.active .nav-dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .nav-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--border2);
+    flex-shrink: 0;
+    transition: all .15s;
+  }
+  .nav-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    margin-left: auto;
+  }
+
+  /* ── CONTENT ── */
+  .content-panel { display: none; }
+  .content-panel.active { display: block; }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .panel-badge {
+    font-size: 11px;
+    font-family: var(--mono);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: .03em;
+  }
+  .badge-1 { background: rgba(74,158,255,.15); color: var(--blue); border: 1px solid rgba(74,158,255,.2); }
+  .badge-2 { background: rgba(45,204,132,.15); color: var(--green); border: 1px solid rgba(45,204,132,.2); }
+  .badge-3 { background: rgba(245,166,35,.15); color: var(--amber); border: 1px solid rgba(245,166,35,.2); }
+  .badge-4 { background: rgba(180,110,255,.15); color: var(--purple); border: 1px solid rgba(180,110,255,.2); }
+  .badge-5 { background: rgba(255,107,107,.15); color: var(--coral); border: 1px solid rgba(255,107,107,.2); }
+
+  .panel-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    transition: border-color .15s;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card-head {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+
+  /* ── MINI PROJECT TABS ── */
+  .mp-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .mp-tab {
+    font-size: 12px;
+    font-family: var(--mono);
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text2);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .mp-tab:hover { border-color: var(--border2); color: var(--text); }
+  .mp-tab.active { border-color: var(--accent); color: var(--accent); background: rgba(124,106,255,.1); }
+
+  .mp-panel { display: none; }
+  .mp-panel.active { display: block; }
+
+  /* ── SECTION LABEL ── */
+  .slabel {
+    font-size: 10px;
+    font-family: var(--mono);
+    color: var(--text3);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin: 1.2rem 0 .5rem;
+  }
+
+  /* ── WIRING TABLE ── */
+  .wtable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: .5rem;
+  }
+  .wtable th {
+    text-align: left;
+    padding: 7px 10px;
+    background: var(--surface3);
+    color: var(--text3);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .05em;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+  .wtable td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    font-size: 12px;
+  }
+  .wtable td:first-child { color: var(--text); font-weight: 500; }
+  .wtable tr:last-child td { border-bottom: none; }
+  .pin-chip {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    background: rgba(124,106,255,.1);
+    border: 1px solid rgba(124,106,255,.2);
+    border-radius: 4px;
+    color: var(--accent2);
+  }
+
+  /* ── ALAT CHIPS ── */
+  .alat-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .alat {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    background: var(--surface2);
+  }
+
+  /* ── HASIL ── */
+  .hasil {
+    font-size: 13px;
+    color: var(--green);
+    line-height: 1.65;
+    padding: 10px 14px;
+    background: rgba(45,204,132,.06);
+    border: 1px solid rgba(45,204,132,.15);
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  .hasil::before { content: "✓ "; font-weight: 700; }
+
+  /* ── CODE BLOCK ── */
+  .code-wrap {
+    position: relative;
+    margin: .5rem 0;
+  }
+  .code-block {
+    background: #0a0a0c;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.75;
+    color: #c9d1d9;
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 2;
+  }
+  .code-block .kw  { color: #ff79c6; }
+  .code-block .fn  { color: #50fa7b; }
+  .code-block .str { color: #f1fa8c; }
+  .code-block .cm  { color: #6272a4; font-style: italic; }
+  .code-block .num { color: #bd93f9; }
+  .code-block .pp  { color: #8be9fd; }
+  .code-block .var { color: #ffb86c; }
+
+  .copy-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    background: var(--surface3);
+    border: 1px solid var(--border2);
+    border-radius: 5px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all .15s;
+    z-index: 2;
+  }
+  .copy-btn:hover { background: var(--surface2); color: var(--text); border-color: var(--accent); }
+  .copy-btn.copied { color: var(--green); border-color: rgba(45,204,132,.4); background: rgba(45,204,132,.06); }
+
+  /* ── STEP CARDS ── */
+  .steps { counter-reset: step; display: flex; flex-direction: column; gap: 8px; }
+  .step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--text2);
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 5px;
+    background: var(--surface3);
+    border: 1px solid var(--border2);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* ── BLYNK SETUP STEPS ── */
+  .blynk-steps { display: flex; flex-direction: column; gap: 10px; }
+  .blynk-step {
+    display: flex; gap: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--text2);
+    align-items: flex-start;
+  }
+  .blynk-icon {
+    flex-shrink: 0;
+    font-size: 18px;
+    margin-top: 1px;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* ── FADE IN ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .content-panel.active { animation: fadeUp .2s ease; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>ESP32 <span>//</span>Belajarr</h1>
+    <p>Aplikasi Mobile buat belajarr yaa</p>
+    <p style="margin-top:4px; font-family: var(--mono); font-size:11px; color: var(--accent)">Kelompok 16 — LABUBU</p>
+  </div>
+</header>
+
+<div class="container">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-label">Navigasi</div>
+    <div class="nav-item active" onclick="goPanel('p1')">
+      <span class="nav-dot"></span> Pertemuan 1
+      <span class="nav-num">01</span>
+    </div>
+    <div class="nav-item" onclick="goPanel('p2')">
+      <span class="nav-dot"></span> Pertemuan 2
+      <span class="nav-num">02</span>
+    </div>
+    <div class="nav-item" onclick="goPanel('p3')">
+      <span class="nav-dot"></span> Pertemuan 3
+      <span class="nav-num">03</span>
+    </div>
+    <div class="nav-item" onclick="goPanel('p4')">
+      <span class="nav-dot"></span> Pertemuan 4
+      <span class="nav-num">04</span>
+    </div>
+    <div class="nav-item" onclick="goPanel('p5')">
+      <span class="nav-dot"></span> Pertemuan 5
+      <span class="nav-num">05</span>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- ═══════════════════════════════════════ P1 -->
+    <div class="content-panel active" id="p1">
+      <div class="panel-header">
+        <span class="panel-badge badge-1">Pertemuan 1</span>
+        <span class="panel-title">Preparing Environment for ESP32</span>
+      </div>
+
+      <div class="card">
+        <div class="card-head">Tujuan</div>
+        <div class="card-desc">Menyiapkan lingkungan pengembangan (Arduino IDE) dan mengkonfigurasi board ESP32 serta ESP8266 agar siap diprogram.</div>
+      </div>
+
+      <div class="slabel">Langkah kerja</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>Install Arduino IDE dari situs resmi arduino.cc.</div></div>
+        <div class="step"><div class="step-num">2</div><div>Buka <b>File → Preferences</b>, tambahkan URL board manager ESP32:<br><code style="font-family:var(--mono);font-size:11px;color:var(--accent2)">https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json</code></div></div>
+        <div class="step"><div class="step-num">3</div><div>Buka <b>Tools → Board → Board Manager</b>, cari <b>esp32</b>, lalu install.</div></div>
+        <div class="step"><div class="step-num">4</div><div>Hubungkan ESP32 via kabel USB, pilih board <b>ESP32 Dev Module</b> dan port yang sesuai.</div></div>
+        <div class="step"><div class="step-num">5</div><div>Upload contoh sketch untuk memverifikasi instalasi berhasil.</div></div>
+      </div>
+
+      <div class="hasil">Environment berhasil disiapkan. Arduino IDE dapat mengenali dan memprogram board ESP32 dan ESP8266.</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ P2 -->
+    <div class="content-panel" id="p2">
+      <div class="panel-header">
+        <span class="panel-badge badge-2">Pertemuan 2</span>
+        <span class="panel-title">Input & Output Digital</span>
+      </div>
+      <div class="card-desc" style="margin-bottom:1rem;color:var(--text2);font-size:13px;">Empat mini project menggunakan push button, LED, dan buzzer untuk memahami konsep digital I/O pada ESP32.</div>
+
+      <div class="mp-tabs">
+        <div class="mp-tab active" onclick="goMP('mp',1,4,this)">MP 1 — LED</div>
+        <div class="mp-tab" onclick="goMP('mp',2,4,this)">MP 2 — 2 LED</div>
+        <div class="mp-tab" onclick="goMP('mp',3,4,this)">MP 3 — Buzzer</div>
+        <div class="mp-tab" onclick="goMP('mp',4,4,this)">MP 4 — Melodi</div>
+      </div>
+
+      <!-- MP1 -->
+      <div class="mp-panel active" id="mp1">
+        <div class="card">
+          <div class="card-head">Mini Project 1 — 1 Push Button + 1 LED <span style="font-size:11px;color:var(--text3);font-weight:400">· Rameyza</span></div>
+          <div class="card-desc">LED menyala saat push button ditekan, mati saat dilepas.</div>
+        </div>
+        <div class="slabel">Alat dan bahan</div>
+        <div class="alat-row" style="margin-bottom:1rem">
+          <span class="alat">ESP32</span><span class="alat">LED (1)</span><span class="alat">Push Button</span>
+          <span class="alat">Resistor 330Ω</span><span class="alat">Breadboard</span><span class="alat">Kabel Jumper</span><span class="alat">Kabel USB</span>
+        </div>
+        <div class="slabel">Wiring</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="wtable">
+            <tr><th>Komponen</th><th>Pin / Kaki</th><th>ESP32</th></tr>
+            <tr><td>Push Button Modul</td><td>VCC</td><td><span class="pin-chip">3.3V</span></td></tr>
+            <tr><td>Push Button Modul</td><td>GND</td><td><span class="pin-chip">GND</span></td></tr>
+            <tr><td>Push Button Modul</td><td>Out / Sig</td><td><span class="pin-chip">GPIO 4</span></td></tr>
+            <tr><td>LED</td><td>Anoda (+)</td><td><span class="pin-chip">GPIO 5</span></td></tr>
+            <tr><td>LED</td><td>Katoda (−)</td><td>GND via R 330Ω</td></tr>
+          </table>
+        </div>
+        <div class="slabel">Kode program</div>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+          <div class="code-block" id="code-mp1">const int buttonPin = 4;  // Pin push button
+const int ledPin    = 5;  // Pin LED
+int buttonState     = 0;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(buttonPin, INPUT);   // Push button = INPUT
+  pinMode(ledPin, OUTPUT);     // LED = OUTPUT
+}
+
+void loop() {
+  buttonState = digitalRead(buttonPin);
+  Serial.println(buttonState);
+
+  if (buttonState == HIGH) {
+    digitalWrite(ledPin, HIGH);  // Tombol ditekan → LED nyala
+  } else {
+    digitalWrite(ledPin, LOW);   // Tombol dilepas  → LED mati
+  }
+}</div>
+        </div>
+        <div class="hasil">Push button ditekan → LED menyala. Push button dilepas → LED mati.</div>
+      </div>
+
+      <!-- MP2 -->
+      <div class="mp-panel" id="mp2">
+        <div class="card">
+          <div class="card-head">Mini Project 2 — 1 Push Button + 2 LED <span style="font-size:11px;color:var(--text3);font-weight:400">· Ghifari</span></div>
+          <div class="card-desc">Tombol tidak ditekan → LED1 (biru) nyala, LED2 (merah) mati. Tombol ditekan → LED1 mati, LED2 nyala.</div>
+        </div>
+        <div class="slabel">Alat dan bahan</div>
+        <div class="alat-row" style="margin-bottom:1rem">
+          <span class="alat">ESP32</span><span class="alat">LED (2)</span><span class="alat">Push Button</span>
+          <span class="alat">Resistor 330Ω (2)</span><span class="alat">Breadboard</span><span class="alat">Kabel Jumper</span><span class="alat">Kabel USB</span>
+        </div>
+        <div class="slabel">Wiring</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="wtable">
+            <tr><th>Komponen</th><th>Pin / Kaki</th><th>ESP32</th></tr>
+            <tr><td>LED 1 (biru)</td><td>Anoda (+)</td><td><span class="pin-chip">GPIO 5</span></td></tr>
+            <tr><td>LED 1 (biru)</td><td>Katoda (−)</td><td>GND via R 330Ω</td></tr>
+            <tr><td>LED 2 (merah)</td><td>Anoda (+)</td><td><span class="pin-chip">GPIO 23</span></td></tr>
+            <tr><td>LED 2 (merah)</td><td>Katoda (−)</td><td>GND via R 330Ω</td></tr>
+            <tr><td>Push Button</td><td>Kaki 1</td><td><span class="pin-chip">3V3</span></td></tr>
+            <tr><td>Push Button</td><td>Kaki 2</td><td><span class="pin-chip">GPIO 4</span></td></tr>
+          </table>
+        </div>
+        <div class="slabel">Kode program</div>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+          <div class="code-block" id="code-mp2">const int buttonPin = 4;   // Pin push button
+const int ledPin1   = 5;   // LED biru
+const int ledPin2   = 23;  // LED merah
+int buttonState     = 0;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(buttonPin, INPUT);
+  pinMode(ledPin1, OUTPUT);
+  pinMode(ledPin2, OUTPUT);
+}
+
+void loop() {
+  buttonState = digitalRead(buttonPin);
+  Serial.println(buttonState);
+
+  if (buttonState == HIGH) {
+    // Tombol ditekan: biru nyala, merah mati
+    digitalWrite(ledPin1, HIGH);
+    digitalWrite(ledPin2, LOW);
+  } else {
+    // Tombol dilepas: biru mati, merah nyala
+    digitalWrite(ledPin1, LOW);
+    digitalWrite(ledPin2, HIGH);
+  }
+}</div>
+        </div>
+        <div class="hasil">Tombol tidak ditekan → LED biru nyala, merah mati. Tombol ditekan → LED biru mati, merah nyala.</div>
+      </div>
+
+      <!-- MP3 -->
+      <div class="mp-panel" id="mp3">
+        <div class="card">
+          <div class="card-head">Mini Project 3 — Push Button + Buzzer (bunyi konstan) <span style="font-size:11px;color:var(--text3);font-weight:400">· Bagas</span></div>
+          <div class="card-desc">Saat push button ditekan, buzzer berbunyi secara kontinu. Saat dilepas, buzzer berhenti.</div>
+        </div>
+        <div class="slabel">Alat dan bahan</div>
+        <div class="alat-row" style="margin-bottom:1rem">
+          <span class="alat">ESP32</span><span class="alat">Buzzer (1)</span><span class="alat">Push Button</span>
+          <span class="alat">Resistor 4,7kΩ</span><span class="alat">Breadboard</span><span class="alat">Kabel Jumper</span><span class="alat">Kabel USB</span>
+        </div>
+        <div class="slabel">Wiring</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="wtable">
+            <tr><th>Komponen</th><th>Pin / Kaki</th><th>ESP32</th></tr>
+            <tr><td>Buzzer (+)</td><td>Pin Positif</td><td><span class="pin-chip">GPIO 22</span></td></tr>
+            <tr><td>Buzzer (−)</td><td>Pin Negatif</td><td><span class="pin-chip">GND</span></td></tr>
+            <tr><td>Push Button</td><td>Kaki 1 (Input)</td><td><span class="pin-chip">3V3</span></td></tr>
+            <tr><td>Push Button</td><td>Kaki 2 (Output)</td><td><span class="pin-chip">GPIO 23</span></td></tr>
+            <tr><td>Resistor 4,7kΩ</td><td>Pull-down</td><td><span class="pin-chip">GND</span></td></tr>
+          </table>
+        </div>
+        <div class="slabel">Kode program</div>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+          <div class="code-block" id="code-mp3">#define BUTTON_PIN 23  // Pin push button
+#define BUZZER_PIN 22  // Pin buzzer
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(BUTTON_PIN, INPUT_PULLUP); // Resistor internal aktif
+  pinMode(BUZZER_PIN, OUTPUT);
+}
+
+void loop() {
+  int buttonState = digitalRead(BUTTON_PIN);
+
+  if (buttonState == HIGH) {
+    Serial.println("Tombol DITEKAN");
+    digitalWrite(BUZZER_PIN, HIGH);  // Buzzer berbunyi
+  } else {
+    Serial.println("Tombol DILEPAS");
+    digitalWrite(BUZZER_PIN, LOW);   // Buzzer berhenti
+  }
+
+  delay(100);
+}</div>
+        </div>
+        <div class="hasil">Tombol ditekan → buzzer berbunyi kontinu. Status terbaca real-time di Serial Monitor.</div>
+      </div>
+
+      <!-- MP4 -->
+      <div class="mp-panel" id="mp4">
+        <div class="card">
+          <div class="card-head">Mini Project 4 — Push Button + Buzzer (melodi) <span style="font-size:11px;color:var(--text3);font-weight:400">· Ahdi</span></div>
+          <div class="card-desc">Saat push button ditekan, buzzer memainkan melodi/irama berdasarkan nada-nada yang didefinisikan dalam pitches.h.</div>
+        </div>
+        <div class="slabel">Alat dan bahan</div>
+        <div class="alat-row" style="margin-bottom:1rem">
+          <span class="alat">ESP32</span><span class="alat">Buzzer (1)</span><span class="alat">Push Button</span>
+          <span class="alat">Resistor 4,7kΩ</span><span class="alat">Breadboard</span><span class="alat">Kabel Jumper</span><span class="alat">Kabel USB</span>
+        </div>
+        <div class="slabel">Wiring</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="wtable">
+            <tr><th>ESP32 Pin</th><th>Komponen</th></tr>
+            <tr><td><span class="pin-chip">D12</span></td><td>Push Button — Data (IO)</td></tr>
+            <tr><td><span class="pin-chip">D13</span></td><td>Buzzer VCC (+)</td></tr>
+            <tr><td><span class="pin-chip">GND</span></td><td>Buzzer GND + Resistor 4,7kΩ</td></tr>
+            <tr><td><span class="pin-chip">3V3</span></td><td>Push Button VCC (+)</td></tr>
+          </table>
+        </div>
+        <div class="slabel">Kode program (struktur utama)</div>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+          <div class="code-block" id="code-mp4">// Sertakan file nada (buat pitches.h di folder yang sama)
+#include "pitches.h"
+
+#define BUTTON_PIN 12  // Pin push button
+#define BUZZER_PIN 13  // Pin buzzer
+
+// Contoh nada melodi (gunakan konstanta dari pitches.h)
+int melody[]   = { NOTE_C4, NOTE_E4, NOTE_G4, NOTE_C5 };
+int durations[] = { 4, 4, 4, 2 };  // 4 = quarter, 2 = half note
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(BUTTON_PIN, INPUT_PULLDOWN);
+  pinMode(BUZZER_PIN, OUTPUT);
+}
+
+void loop() {
+  int buttonState = digitalRead(BUTTON_PIN);
+  Serial.println(buttonState);
+
+  if (buttonState == HIGH) {
+    Serial.println("Memainkan melodi...");
+    playMelody();
+  }
+}
+
+void playMelody() {
+  for (int i = 0; i < 4; i++) {
+    int noteDuration = 1000 / durations[i];
+    tone(BUZZER_PIN, melody[i], noteDuration);
+    delay(noteDuration * 1.3);  // Jeda antar nada
+    noTone(BUZZER_PIN);
+  }
+}
+// Kode lengkap + pitches.h tersedia di Google Drive</div>
+        </div>
+        <div class="hasil">Tombol tidak ditekan → pin D12 LOW, buzzer diam. Tombol ditekan → melodi dari pitches.h berbunyi sesuai tempo.</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ P3 -->
+    <div class="content-panel" id="p3">
+      <div class="panel-header">
+        <span class="panel-badge badge-3">Pertemuan 3</span>
+        <span class="panel-title">Sensor PIR & Ultrasonik</span>
+      </div>
+      <div class="card-desc" style="margin-bottom:1rem;color:var(--text2);font-size:13px;">Tiga proyek menggunakan sensor PIR dan HC-SR04 untuk mendeteksi gerakan dan jarak.</div>
+
+      <div class="mp-tabs">
+        <div class="mp-tab active" onclick="goMP('sp',1,3,this)">PIR + LED</div>
+        <div class="mp-tab" onclick="goMP('sp',2,3,this)">Ultrasonik + Buzzer</div>
+        <div class="mp-tab" onclick="goMP('sp',3,3,this)">Ultrasonik + 2 LED</div>
+      </div>
+
+      <!-- SP1 -->
+      <div class="mp-panel active" id="sp1">
+        <div class="card">
+          <div class="card-head">Pendeteksi Gerakan — PIR + LED <span style="font-size:11px;color:var(--text3);font-weight:400">· Rameyza</span></div>
+          <div class="card-desc">LED menyala saat sensor PIR mendeteksi gerakan (output HIGH). LED mati saat tidak ada gerakan.</div>
+        </div>
+        <div class="slabel">Alat dan bahan</div>
+        <div class="alat-row" style="margin-bottom:1rem">
+          <span class="alat">ESP32</span><span class="alat">Sensor PIR</span><span class="alat">LED (1)</span>
+          <span class="alat">Breadboard</span><span class="alat">Kabel Jumper</span><span class="alat">Kabel Connector</span>
+        </div>
+        <div class="slabel">Wiring</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="wtable">
+            <tr><th>Komponen</th><th>Pin / Kaki</th><th>ESP32</th></tr>
+            <tr><td>PIR</td><td>VCC</td><td><span class="pin-chip">3.3V</span></td></tr>
+            <tr><td>PIR</td><td>GND</td><td><span class="pin-chip">GND</span></td></tr>
+            <tr><td>PIR</td><td>OUT</td><td><span class="pin-chip">GPIO 2</span></td></tr>
+            <tr><td>LED</td><td>Anoda (+)</td><td><span class="pin-chip">GPIO 8</span></td></tr>
+            <tr><td>LED</td><td>Katoda (−)</td><td><span class="pin-chip">GND</span></td></tr>
+          </table>
+        </div>
+        <div class="slabel">Kode program</div>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+          <div class="code-block" id="code-sp1">const int pirPin = 2;  // Output sensor PIR
+const int ledPin = 8;  // LED indikator
+int pirStatus    = 0;
+
+void setup() {
+  pinMode(pirPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+
+  // PIR butuh kalibrasi ±30 detik saat pertama dinyalakan
+  Serial.println("Kalibrasi sensor... tunggu 30 detik");
+  delay(30000);
+  Serial.println("Sensor siap!");
+}
+
+void loop() {
+  pirStatus = digitalRead(pirPin);
+
+  if (pirStatus == HIGH) {
+    digitalWrite(ledPin, HIGH);       // LED nyala
+    Serial.println("GERAKAN TERDETEKSI!");
+  } else {
+    digitalWrite(ledPin, LOW);        // LED mati
+  }
+}</div>
+        </div>
+        <div class="hasil">Sistem berjalan stabil setelah kalibrasi 30 detik. Gerakan terdeteksi → LED nyala. Tidak ada gerakan → LED mati.</div>
+      </div>
+
+      <!-- SP2 -->
+      <div class="mp-panel" id="sp2">
+        <div class="card">
+          <div class="card-head">Pendeteksi Parkir — Ultrasonik + Buzzer <span style="font-size:11px;color:var(--text3);font-weight:400">· Ghifari</span></div>
+          <div class="card-desc">Tiga zona jarak: aman (&gt;50 cm) → buzzer mati · peringatan (11–50 cm) → beep dinamis · bahaya (≤10 cm) → bunyi terus.</div>
+        </div>
+        <div class="slabel">Alat dan bahan</div>
+        <div class="alat-row" style="margin-bottom:1rem">
+          <span class="alat">ESP32</span><span class="alat">Sensor Ultrasonik</span>
+          <span class="alat">Buzzer</span><span class="alat">Breadboard</span><span class="alat">Kabel Jumper</span>
+        </div>
+        <div class="slabel">Wiring</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="wtable">
+            <tr><th>Komponen</th><th>Pin / Kaki</th><th>ESP32</th></tr>
+            <tr><td>Ultrasonik</td><td>VCC</td><td><span class="pin-chip">3.3V</span></td></tr>
+            <tr><td>Ultrasonik</td><td>GND</td><td><span class="pin-chip">GND</span></td></tr>
+            <tr><td>Ultrasonik</td><td>Trig</td><td><span class="pin-chip">GPIO 26</span></td></tr>
+            <tr><td>Ultrasonik</td><td>Echo</td><td><span class="pin-chip">GPIO 25</span></td></tr>
+            <tr><td>Buzzer</td><td>VCC (+)</td><td><span class="pin-chip">GPIO 27</span></td></tr>
+            <tr><td>Buzzer</td><td>GND (−)</td><td><span class="pin-chip">GND</span></td></tr>
+          </table>
+        </div>
+        <div class="slabel">Kode program</div>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+          <div class="code-block" id="code-sp2">const int trigPin   = 26;
+const int echoPin   = 25;
+const int buzzerPin = 27;
+long duration;
+int distance;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(buzzerPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Kirim pulsa ultrasonik (10 mikrodetik)
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  // Hitung jarak: jarak (cm) = durasi * kecepatan_suara / 2
+  duration = pulseIn(echoPin, HIGH);
+  distance = duration * 0.034 / 2;
+
+  Serial.print("Jarak: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+  if (distance <= 10 && distance > 0) {
+    // ZONA BAHAYA — bunyi terus menerus
+    digitalWrite(buzzerPin, HIGH);
+
+  } else if (distance > 10 && distance <= 50) {
+    // ZONA PERINGATAN — beep dinamis (makin dekat, makin cepat)
+    digitalWrite(buzzerPin, HIGH);
+    delay(50);
+    digitalWrite(buzzerPin, LOW);
+    delay(distance * 10);  // delay proporsional dengan jarak
+
+  } else {
+    // ZONA AMAN — buzzer mati
+    digitalWrite(buzzerPin, LOW);
+  }
+}</div>
+        </div>
+        <div class="hasil">Sensor mendeteksi jarak real-time. Beep semakin rapat seiring objek mendekat. Tiga zona berjalan sesuai rancangan.</div>
+      </div>
+
+      <!-- SP3 -->
+      <div class="mp-panel" id="sp3">
+        <div class="card">
+          <div class="card-head">Deteksi Objek — Ultrasonik + 2 LED <span style="font-size:11px;color:var(--text3);font-weight:400">· Bagas</span></div>
+          <div class="card-desc">LED merah nyala saat jarak 5–10 cm. LED merah + biru nyala bersamaan saat jarak &le;5 cm (zona kritis).</div>
+        </div>
+        <div class="slabel">Alat dan bahan</div>
+        <div class="alat-row" style="margin-bottom:1rem">
+          <span class="alat">ESP32</span><span class="alat">HC-SR04</span><span class="alat">LED Merah</span>
+          <span class="alat">LED Biru</span><span class="alat">Resistor 220Ω (2)</span>
+          <span class="alat">Breadboard</span><span class="alat">Kabel Jumper</span>
+        </div>
+        <div class="slabel">Wiring</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="wtable">
+            <tr><th>Komponen</th><th>Pin</th><th>ESP32</th><th>Keterangan</th></tr>
+            <tr><td>HC-SR04</td><td>VCC</td><td><span class="pin-chip">5V</span></td><td>Sumber daya</td></tr>
+            <tr><td>HC-SR04</td><td>Trig</td><td><span class="pin-chip">Pin 9</span></td><td>Trigger (output pulsa)</td></tr>
+            <tr><td>HC-SR04</td><td>Echo</td><td><span class="pin-chip">Pin 10</span></td><td>Echo (input pantulan)</td></tr>
+            <tr><td>HC-SR04</td><td>GND</td><td><span class="pin-chip">GND</span></td><td>Ground</td></tr>
+            <tr><td>LED Merah</td><td>Anoda (+)</td><td><span class="pin-chip">Pin 2</span></td><td>Jarak 5–10 cm</td></tr>
+            <tr><td>LED Merah</td><td>Katoda (−)</td><td>GND</td><td>Via R 220Ω</td></tr>
+            <tr><td>LED Biru</td><td>Anoda (+)</td><td><span class="pin-chip">Pin 3</span></td><td>Jarak ≤5 cm</td></tr>
+            <tr><td>LED Biru</td><td>Katoda (−)</td><td>GND</td><td>Via R 220Ω</td></tr>
+          </table>
+        </div>
+        <div class="slabel">Kode program</div>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+          <div class="code-block" id="code-sp3">const int trigPin = 9;
+const int echoPin = 10;
+const int led1    = 2;  // LED merah
+const int led2    = 3;  // LED biru
+long duration;
+int distance;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+}
+
+void loop() {
+  // Trigger pulsa
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  // Hitung jarak
+  duration = pulseIn(echoPin, HIGH);
+  distance = duration * 0.034 / 2;
+
+  Serial.print("Jarak: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+  // Reset semua LED
+  digitalWrite(led1, LOW);
+  digitalWrite(led2, LOW);
+
+  if (distance > 0 && distance <= 5) {
+    // Jarak sangat dekat: hanya LED merah
+    digitalWrite(led1, HIGH);
+
+  } else if (distance > 5 && distance <= 10) {
+    // Jarak dekat: merah + biru menyala
+    digitalWrite(led1, HIGH);
+    digitalWrite(led2, HIGH);
+  }
+  // Jarak > 10 cm: semua LED mati
+
+  delay(100);
+}</div>
+        </div>
+        <div class="hasil">Jarak &gt;10 cm → semua LED mati. Jarak 5–10 cm → LED merah nyala. Jarak ≤5 cm → LED merah + biru nyala bersamaan.</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ P4 -->
+    <div class="content-panel" id="p4">
+      <div class="panel-header">
+        <span class="panel-badge badge-4">Pertemuan 4</span>
+        <span class="panel-title">OTA — Update Firmware via WiFi</span>
+      </div>
+
+      <div class="card">
+        <div class="card-head">Over-The-Air (OTA) Web Server Updater</div>
+        <div class="card-desc">Update firmware ESP32 melalui browser tanpa kabel USB, menggunakan WebServer dan mDNS. ESP32 menjadi server yang dapat menerima file <code style="font-family:var(--mono);font-size:11px;color:var(--accent2)">.bin</code> baru.</div>
+      </div>
+
+      <div class="slabel">Alat dan bahan</div>
+      <div class="alat-row" style="margin-bottom:1rem">
+        <span class="alat">ESP32 (1)</span><span class="alat">Kabel USB (1)</span>
+      </div>
+
+      <div class="slabel">Langkah kerja</div>
+      <div class="steps" style="margin-bottom:1rem;">
+        <div class="step"><div class="step-num">1</div><div>Hubungkan ESP32 ke laptop via kabel USB.</div></div>
+        <div class="step"><div class="step-num">2</div><div>Masukkan kode OTA di Arduino IDE. Ganti <code style="font-family:var(--mono);font-size:11px;color:var(--accent2)">ssid</code> dan <code style="font-family:var(--mono);font-size:11px;color:var(--accent2)">password</code> dengan jaringan WiFi kamu.</div></div>
+        <div class="step"><div class="step-num">3</div><div>Upload program, buka Serial Monitor (baud 115200).</div></div>
+        <div class="step"><div class="step-num">4</div><div>Catat IP address ESP32 yang muncul di Serial Monitor.</div></div>
+        <div class="step"><div class="step-num">5</div><div>Buka browser → akses <code style="font-family:var(--mono);font-size:11px;color:var(--accent2)">http://[IP_ESP32]/</code> → login <b>admin / admin</b>.</div></div>
+        <div class="step"><div class="step-num">6</div><div>Upload file <code style="font-family:var(--mono);font-size:11px;color:var(--accent2)">.bin</code> firmware baru melalui halaman web. ESP32 akan restart otomatis.</div></div>
+      </div>
+
+      <div class="slabel">Kode program</div>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <div class="code-block" id="code-p4">#include &lt;WiFi.h&gt;
+#include &lt;WiFiClient.h&gt;
+#include &lt;WebServer.h&gt;
+#include &lt;ESPmDNS.h&gt;
+#include &lt;Update.h&gt;
+
+const char* host     = "esp32";
+const char* ssid     = "nama_wifi";      // Ganti sesuai WiFi kamu
+const char* password = "password_wifi";  // Ganti sesuai WiFi kamu
+
+WebServer server(80);
+
+// ── Halaman Login ─────────────────────────────────────────────────
+const char* loginIndex =
+  "&lt;form name='loginForm'&gt;"
+    "&lt;table width='20%' bgcolor='A09F9F' align='center'&gt;"
+      "&lt;tr&gt;&lt;td colspan=2&gt;&lt;center&gt;&lt;b&gt;ESP32 Login Page&lt;/b&gt;&lt;/center&gt;&lt;br&gt;&lt;/td&gt;&lt;/tr&gt;"
+      "&lt;tr&gt;&lt;td&gt;Username:&lt;/td&gt;&lt;td&gt;&lt;input type='text' name='userid'&gt;&lt;/td&gt;&lt;/tr&gt;"
+      "&lt;tr&gt;&lt;td&gt;Password:&lt;/td&gt;&lt;td&gt;&lt;input type='Password' name='pwd'&gt;&lt;/td&gt;&lt;/tr&gt;"
+      "&lt;tr&gt;&lt;td&gt;&lt;input type='submit' onclick='check(this.form)' value='Login'&gt;&lt;/td&gt;&lt;/tr&gt;"
+    "&lt;/table&gt;"
+  "&lt;/form&gt;"
+  "&lt;script&gt;function check(form){"
+    "if(form.userid.value=='admin'&&form.pwd.value=='admin'){"
+      "window.open('/serverIndex')"
+    "}else{alert('Error Password or Username')}}"
+  "&lt;/script&gt;";
+
+// ── Halaman Upload Firmware ────────────────────────────────────────
+const char* serverIndex =
+  "&lt;script src='https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js'&gt;&lt;/script&gt;"
+  "&lt;form method='POST' action='#' enctype='multipart/form-data' id='upload_form'&gt;"
+    "&lt;input type='file' name='update'&gt;"
+    "&lt;input type='submit' value='Update'&gt;"
+  "&lt;/form&gt;"
+  "&lt;div id='prg'&gt;progress: 0%&lt;/div&gt;"
+  "&lt;script&gt;$('form').submit(function(e){e.preventDefault();"
+    "$.ajax({url:'/update',type:'POST',data:new FormData($('#upload_form')[0]),"
+    "contentType:false,processData:false,"
+    "xhr:function(){var xhr=new XMLHttpRequest();"
+    "xhr.upload.addEventListener('progress',function(evt){"
+    "if(evt.lengthComputable)$('#prg').html('progress: '+Math.round(evt.loaded/evt.total*100)+'%');"
+    "},false);return xhr;}});});&lt;/script&gt;";
+
+// ── Setup ──────────────────────────────────────────────────────────
+void setup(void) {
+  Serial.begin(115200);
+
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("\nTerhubung ke WiFi!");
+  Serial.print("IP address: ");
+  Serial.println(WiFi.localIP());  // Catat IP ini!
+
+  if (!MDNS.begin(host)) {  // Akses via http://esp32.local
+    Serial.println("Error setting up MDNS!");
+  }
+  Serial.println("mDNS aktif. Buka http://esp32.local atau IP di atas");
+
+  server.on("/", HTTP_GET, []() {
+    server.sendHeader("Connection", "close");
+    server.send(200, "text/html", loginIndex);
+  });
+
+  server.on("/serverIndex", HTTP_GET, []() {
+    server.sendHeader("Connection", "close");
+    server.send(200, "text/html", serverIndex);
+  });
+
+  server.on("/update", HTTP_POST, []() {
+    server.sendHeader("Connection", "close");
+    server.send(200, "text/plain", (Update.hasError()) ? "FAIL" : "OK");
+    ESP.restart();
+  }, []() {
+    HTTPUpload& upload = server.upload();
+    if (upload.status == UPLOAD_FILE_START) {
+      Serial.printf("Update: %s\n", upload.filename.c_str());
+      Update.begin(UPDATE_SIZE_UNKNOWN);
+    } else if (upload.status == UPLOAD_FILE_WRITE) {
+      Update.write(upload.buf, upload.currentSize);
+    } else if (upload.status == UPLOAD_FILE_END) {
+      if (Update.end(true)) {
+        Serial.printf("Update sukses: %u bytes\nRestarting...\n", upload.totalSize);
+      }
+    }
+  });
+
+  server.begin();
+}
+
+// ── Loop ───────────────────────────────────────────────────────────
+void loop(void) {
+  server.handleClient();
+  delay(1);
+}</div>
+      </div>
+
+      <div class="hasil">ESP32 terhubung ke WiFi dan mendapat IP address. Firmware berhasil diupdate melalui browser tanpa perlu kabel USB.</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ P5 -->
+    <div class="content-panel" id="p5">
+      <div class="panel-header">
+        <span class="panel-badge badge-5">Pertemuan 5 · 10 Maret 2026</span>
+        <span class="panel-title">Kendali LED dengan Blynk IoT</span>
+      </div>
+
+      <div class="card">
+        <div class="card-head">Remote Control LED via Dashboard Blynk</div>
+        <div class="card-desc">Mengontrol LED yang terhubung ke ESP32 secara remote melalui dashboard Blynk menggunakan Virtual Pin V0 dan koneksi WiFi.</div>
+      </div>
+
+      <div class="slabel">Alat dan bahan</div>
+      <div class="alat-row" style="margin-bottom:1rem">
+        <span class="alat">ESP32</span><span class="alat">Kabel USB</span><span class="alat">LED (1)</span>
+        <span class="alat">Resistor 220Ω</span><span class="alat">Breadboard</span><span class="alat">Kabel Jumper</span>
+      </div>
+
+      <div class="slabel">Wiring</div>
+      <div class="card" style="padding:0;overflow:hidden;margin-bottom:1rem;">
+        <table class="wtable">
+          <tr><th>ESP32</th><th>Komponen</th><th>Keterangan</th></tr>
+          <tr><td><span class="pin-chip">GPIO 2</span></td><td>Anoda LED (+)</td><td>Via Resistor 220Ω</td></tr>
+          <tr><td><span class="pin-chip">GND</span></td><td>Katoda LED (−)</td><td>Ground</td></tr>
+          <tr><td><span class="pin-chip">3V3</span></td><td>—</td><td>Power supply</td></tr>
+        </table>
+      </div>
+
+      <div class="slabel">Konfigurasi Blynk</div>
+      <div class="blynk-steps" style="margin-bottom:1rem;">
+        <div class="blynk-step"><div class="blynk-icon">🔧</div><div>Buat <b>template baru</b> di Blynk dengan hardware ESP32.</div></div>
+        <div class="blynk-step"><div class="blynk-icon">📡</div><div>Masuk menu <b>Datastreams</b> → buat datastream digital → pilih <b>Virtual Pin V0</b>, tipe Integer.</div></div>
+        <div class="blynk-step"><div class="blynk-icon">🖥️</div><div>Buka <b>Web Dashboard</b> → tambahkan widget <b>Switch/Button</b> → hubungkan ke V0.</div></div>
+        <div class="blynk-step"><div class="blynk-icon">🔑</div><div>Buat <b>device baru</b> dari template → salin <b>Auth Token</b> ke kode program.</div></div>
+        <div class="blynk-step"><div class="blynk-icon">📤</div><div>Upload kode ke ESP32 via Arduino IDE. Pastikan status perangkat <b>Online</b> di dashboard.</div></div>
+        <div class="blynk-step"><div class="blynk-icon">💡</div><div>Toggle switch di dashboard ke <b>ON</b> → LED nyala. Toggle ke <b>OFF</b> → LED mati.</div></div>
+      </div>
+
+      <div class="slabel">Kode program</div>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <div class="code-block" id="code-p5">// ── Konfigurasi Blynk (WAJIB sebelum #include) ─────────────────────
+#define BLYNK_TEMPLATE_ID   "TMPL6XCpLXADz"
+#define BLYNK_TEMPLATE_NAME "LED ESP32 with Blynk"
+#define BLYNK_PRINT Serial
+
+// ── Library ────────────────────────────────────────────────────────
+#include &lt;WiFi.h&gt;
+#include &lt;WiFiClient.h&gt;
+#include &lt;BlynkSimpleEsp32.h&gt;
+
+// ── Kredensial (ganti sesuai akunmu) ───────────────────────────────
+char auth[] = "auth_token_dari_blynk";  // Dari Blynk → Device Info
+char ssid[] = "nama_wifi";
+char pass[] = "password_wifi";
+
+const int ledPin = 2;  // GPIO 2 (onboard LED di banyak board ESP32)
+
+// ── Setup ──────────────────────────────────────────────────────────
+void setup() {
+  Serial.begin(115200);
+  pinMode(ledPin, OUTPUT);
+
+  // Koneksi ke Blynk cloud
+  Blynk.begin(auth, ssid, pass, "blynk.cloud", 80);
+  Serial.println("ESP32 Siap! Menunggu perintah dari Blynk...");
+}
+
+// ── Loop ───────────────────────────────────────────────────────────
+void loop() {
+  Blynk.run();
+  // Blynk otomatis menangani data dari Virtual Pin V0:
+  // Switch ON  di dashboard → V0 = 1 → ledPin HIGH → LED nyala
+  // Switch OFF di dashboard → V0 = 0 → ledPin LOW  → LED mati
+}
+
+// ── Handler Virtual Pin V0 (opsional, jika perlu logic tambahan) ───
+BLYNK_WRITE(V0) {
+  int value = param.asInt();     // Baca nilai dari Blynk
+  digitalWrite(ledPin, value);   // Kontrol LED
+  Serial.print("V0 = ");
+  Serial.println(value);
+}</div>
+      </div>
+
+      <div class="hasil">ESP32 terhubung ke server Blynk. LED berhasil dikontrol secara remote melalui dashboard Blynk via koneksi WiFi.</div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function goPanel(id) {
+  document.querySelectorAll('.content-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const map = { p1:0, p2:1, p3:2, p4:3, p5:4 };
+  document.querySelectorAll('.nav-item')[map[id]].classList.add('active');
+}
+
+function goMP(prefix, num, total, btn) {
+  for (let i = 1; i <= total; i++) {
+    const el = document.getElementById(prefix + i);
+    if (el) el.classList.toggle('active', i === num);
+  }
+  const tabs = btn.parentElement.querySelectorAll('.mp-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function copyCode(btn) {
+  const codeBlock = btn.nextElementSibling;
+  const text = codeBlock.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    // Fallback untuk browser lama
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = 'copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
